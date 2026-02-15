@@ -1,0 +1,351 @@
+:root {
+  --cor-principal: #797b4c;
+  --cor-secundaria: #e4e3d5;
+  --fonte-cursiva: "r41-alfabeta-16", sans-serif;
+  --fonte-padrao: "balto", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration-line: none;
+  color: var(--cor-principal);
+  font-family: var(--fonte-padrao);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+body {
+  background-color: var(--cor-secundaria);
+  font-family: var(--fonte-padrao);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.container {
+  width: 80%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HOME */
+.logo {
+  max-width: 103%;
+}
+
+nav,
+.data_hora {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.link_medium {
+  padding-left: 38px;
+}
+
+.link_right {
+  margin-right: -9px;
+}
+
+/* estilização ENDEREÇO */
+.endereco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.endereco_title {
+  font-family: var(--fonte-cursiva);
+  text-transform: none;
+  width: 100%;
+}
+.endereco_link {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: end;
+  gap: 9px;
+}
+.waze,
+.maps {
+  max-width: 30px;
+}
+.belbs {
+  max-width: 558px;
+  padding-bottom: 12px;
+  padding-top: 12px;
+}
+
+/* estilização PRESENTES */
+.combo_gift {
+  display: flex;
+  align-items: center;
+  height: 75vh;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gift_group_1,
+.gift_group_2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+
+.gift_group_1 {
+  margin-bottom: 9px;
+}
+
+.gift_text {
+  padding-bottom: 21px;
+}
+.gift_text_title {
+  font-family: var(--fonte-cursiva);
+  font-size: 2em;
+  text-transform: none;
+  text-align: center;
+}
+.gift_text_description {
+  font-size: 1em;
+  text-align: justify;
+}
+
+.giftcard {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* 
+
+FORMULÁRIO
+
+*/
+
+.confirmacao {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: var(--fonte-cursiva); /* Fonte cursiva */
+  text-transform: none;
+}
+
+.titulo-form {
+  font-family: var(--fonte-cursiva);
+  text-transform: none;
+  color: var(--cor-principal);
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin-bottom: 30px;
+  text-align: left;
+  width: 100%;
+}
+
+.meu-formulario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.campo {
+  margin-bottom: 35px;
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid var(--cor-principal);
+  width: 500px;
+  align-items: center;
+}
+
+.campo label {
+  font-family: var(--fonte-cursiva);
+  text-transform: none;
+  font-size: 1rem;
+  color: var(--cor-principal);
+}
+
+.campo input {
+  background-color: transparent;
+  border: none;
+  padding: 8px 0;
+  font-size: 1rem;
+  font-family: var(--fonte-regular); /* Texto digitado em fonte legível */
+  color: var(--cor-principal);
+  outline: none;
+  margin-left: 16px;
+  background-color: transparent !important;
+}
+
+.campo input::placeholder {
+  color: var(--cor-principal);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.botoes {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end; /* Enviar no canto direito */
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-enviar {
+  background-color: var(--cor-principal);
+  color: var(--cor-secundaria);
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-family: var(--fonte-padrao);
+  font-weight: bold;
+  cursor: pointer;
+  order: 2; /* Move para a direita */
+}
+
+.btn-limpar {
+  background: none;
+  border: none;
+  color: var(--cor-principal);
+  font-family: var(--fonte-padrao);
+  font-size: 0.9rem;
+  margin-right: 20px;
+  cursor: pointer;
+  order: 1;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(
+    --cor-principal
+  ); /* Ajuste para a cor da sua fonte */
+  transition: background-color 5000000s ease-in-out 0s;
+}
+
+/* Centraliza a mensagem de sucesso e dá um espaçamento */
+#mensagem-sucesso {
+  font-family: var(--fonte-padrao);
+  padding: 20px 0;
+  width: 100%;
+  animation: fadeIn 0.5s ease-in; /* Efeito suave ao aparecer */
+}
+
+#mensagem-sucesso p {
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* RETURN */
+.return-link {
+  position: fixed;
+  top: 4%;
+  left: 5%;
+  z-index: 1000;
+  cursor: pointer;
+}
+.return-icon {
+  width: 50px;
+}
+
+/* MOBILE */
+@media (max-width: 1045px) {
+  /* presentes */
+  .gift_group_1 {
+    margin-bottom: 0px;
+  }
+}
+
+@media (max-width: 950px) {
+  /* home */
+  nav {
+    padding-bottom: 240px;
+  }
+  nav,
+  .data_hora {
+    font-size: 1em;
+  }
+  /* presente */
+  .gift_group_1,
+  .gift_group_2 {
+    flex-direction: column;
+  }
+  .combo_gift {
+    gap: 9px;
+    margin-top: -60px;
+  }
+
+  .gift_group_2 {
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+  /* home */
+  .link_medium {
+    padding-left: 0px;
+  }
+  nav {
+    flex-direction: column;
+    text-align: center;
+    gap: 19px;
+  }
+  .logo {
+    content: url("leticia_&_pedro_mobile.png");
+  }
+  /* presente */
+  .gift_text_title {
+    font-size: 1.5em;
+  }
+  .gift_text_description {
+    font-size: 0.6em;
+  }
+
+  /* local */
+  .belbs {
+    max-width: 310px;
+  }
+
+  /* formulário */
+  .campo {
+    width: 310px;
+  }
+  .campo-input {
+    font-size: 0.8em;
+  }
+  .btn-limpar,
+  .btn-enviar {
+    font-size: 0.7em;
+  }
+
+  /* return */
+  .return-link {
+    top: 2%;
+    left: 2%;
+  }
+}
+
+@media (max-width: 390px) {
+  /* home */
+  nav {
+    padding-bottom: 160px;
+  }
+}

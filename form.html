@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letícia & Pedro | Formulário de Confirmação</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/ogc0yfr.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/ogc0yfr.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/ogc0yfr.css" />
+  </head>
+  <body>
+    <a href="index.html" class="return-link">
+      <img src="return.png" alt="Voltar" class="return-icon"
+    /></a>
+    <div class="container">
+      <section class="confirmacao">
+        <h2 class="titulo-form">Confirme sua Presença</h2>
+
+        <form
+          id="meuFormulario"
+          action="https://formsubmit.co/ajax/casamento.lista.lp@gmail.com"
+          method="POST"
+          class="meu-formulario"
+        >
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="" required />
+          </div>
+
+          <div class="campo">
+            <label for="celular">Celular</label>
+            <input
+              type="tel"
+              id="celular"
+              name="celular"
+              placeholder=""
+              required
+            />
+          </div>
+
+          <div class="botoes">
+            <button type="submit" class="btn-enviar">Enviar</button>
+            <button type="reset" class="btn-limpar">Limpar formulário</button>
+          </div>
+        </form>
+
+        <div
+          id="mensagemSucesso"
+          style="display: none; text-align: center; width: 100%"
+        >
+          <p
+            class="titulo-form"
+            style="
+              text-align: center;
+              font-size: 1.1rem;
+              width: 100%;
+              font-family: var(--fonte-padrao);
+              text-transform: uppercase;
+            "
+          >
+            Sua presença está confirmada! Ficamos felizes em saber que você
+            celebrará esse momento tão especial ao nosso lado. Nos vemos em
+            breve :)
+          </p>
+          <button
+            type="button"
+            id="btnNovaConfirmacao"
+            class="btn-limpar"
+            style="
+              margin-right: 0;
+              margin-top: 10px;
+              background-color: var(--cor-principal);
+              color: var(--cor-secundaria);
+              border: none;
+              padding: 10px 25px;
+              border-radius: 6px;
+              font-family: var(--fonte-padrao);
+              font-weight: bold;
+              cursor: pointer;
+            "
+          >
+            Enviar uma nova confirmação
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const formulario = document.getElementById("meuFormulario");
+      const msgSucesso = document.getElementById("mensagemSucesso");
+      const btnNova = document.getElementById("btnNovaConfirmacao");
+      const btnEnviar = document.querySelector(".btn-enviar");
+      const titulo = document.querySelector(".titulo-form");
+
+      formulario.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        btnEnviar.innerText = "Enviando...";
+        btnEnviar.disabled = true;
+
+        const formData = new FormData(formulario);
+
+        fetch(formulario.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        })
+          .then((response) => {
+            if (response.ok) {
+              formulario.style.display = "none";
+              titulo.style.display = "none";
+              msgSucesso.style.display = "block";
+            } else {
+              alert("Erro ao enviar. Tente novamente.");
+              btnEnviar.innerText = "Enviar";
+              btnEnviar.disabled = false;
+            }
+          })
+          .catch((error) => {
+            alert("Erro de conexão.");
+            btnEnviar.innerText = "Enviar";
+            btnEnviar.disabled = false;
+          });
+      });
+
+      // Botão para resetar e mostrar o formulário e o título novamente
+      btnNova.addEventListener("click", function () {
+        formulario.reset();
+        formulario.style.display = "flex";
+        titulo.style.display = "block";
+        msgSucesso.style.display = "none";
+        btnEnviar.innerText = "Enviar";
+        btnEnviar.disabled = false;
+      });
+    </script>
+  </body>
+</html>
